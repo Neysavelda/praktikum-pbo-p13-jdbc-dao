@@ -18,7 +18,7 @@ public class MyDataSource  implements TemplateDataSource{
 
 		Class.forName("com.mysql.jdbc.Driver");
 		return DriverManager.getConnection("jdbc:mysql://localhost:3306/testdb?zeroDateTimeBehavior=convertToNull",
-    		  "root","root");
+    		  "root","");
 	}
 
 	@Override
