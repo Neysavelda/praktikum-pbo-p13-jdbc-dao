@@ -33,20 +33,40 @@ public class UserDaoImpl extends GenericDaoImpl<Integer, User> {
 //		return instance;
 //	}
 	
-	public static void main(String[] args) throws Exception{
+	public static void main(String[] args) throws Exception {
 
 		UserDaoImpl userDao = new UserDaoImpl();
-		
+
+		// Bersihkan sisa data dari eksekusi sebelumnya (hapus berdasarkan kondisi)
+		userDao.remove("mobile = ?", "999999998");
+
+		// 1. CREATE: simpan user baru
 		User user = new User();
 		user.setEmail("test@abc1.com");
 		user.setName("user 2 ");
 		user.setMobile("999999998");
-		
+
 		userDao.save(user);
-		
+		System.out.println("[CREATE] user tersimpan dengan id = " + user.getId());
+
+		// 2. READ: ambil user berdasarkan nomor HP
 		User existing = userDao.getUserByMobileNo("999999998");
-		
-		System.out.println(existing.getName());
-		
+		System.out.println("[READ] nama = " + existing.getName()
+				+ ", email = " + existing.getEmail());
+
+		// 3. UPDATE: ubah data, lalu simpan perubahannya
+		existing.setName("user 2 (diubah)");
+		existing.setEmail("update@abc1.com");
+		userDao.update(existing);
+
+		User afterUpdate = userDao.get(existing.getId());
+		System.out.println("[UPDATE] nama = " + afterUpdate.getName()
+				+ ", email = " + afterUpdate.getEmail());
+
+		// 4. DELETE: hapus user berdasarkan id
+		userDao.remove(existing.getId());
+
+		User afterDelete = userDao.get(existing.getId());
+		System.out.println("[DELETE] data setelah dihapus = " + afterDelete);
 	}
 }
